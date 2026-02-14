@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín? 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1d3e 50%, #2d1b4e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Elementos flotantes de fondo - optimizados */
+        .floating-element {
+            position: absolute;
+            opacity: 0.5;
+            pointer-events: none;
+            will-change: transform;
+            filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.6));
+        }
+
+        .heart1 { animation: float1 12s infinite ease-in-out; }
+        .heart2 { animation: float2 15s infinite ease-in-out; }
+        .heart3 { animation: float3 18s infinite ease-in-out; }
+        .heart4 { animation: float4 14s infinite ease-in-out; }
+        .heart5 { animation: float5 16s infinite ease-in-out; }
+
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-20px, -40px) rotate(5deg); }
+        }
+
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, -50px) rotate(-5deg); }
+        }
+
+        @keyframes float3 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-30px, -35px) rotate(8deg); }
+        }
+
+        @keyframes float4 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(25px, -45px) rotate(-3deg); }
+        }
+
+        @keyframes float5 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-25px, -55px) rotate(6deg); }
+        }
+
+        /* Partículas brillantes - reducidas para mejor rendimiento */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #ffd700, 0 0 20px rgba(255, 215, 0, 0.5);
+            pointer-events: none;
+            will-change: opacity;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            background: linear-gradient(145deg, #1e1e3f 0%, #2a2a5a 100%);
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 
+                0 25px 80px rgba(0,0,0,0.6),
+                0 0 80px rgba(147, 51, 234, 0.4),
+                inset 0 1px 1px rgba(255,255,255,0.1);
+            border: 2px solid rgba(147, 51, 234, 0.5);
+            text-align: center;
+            max-width: 650px;
+            max-height: 90vh;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.05) 0%, transparent 2%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.04) 0%, transparent 2%),
+                radial-gradient(circle at 40% 70%, rgba(255, 255, 255, 0.06) 0%, transparent 2%),
+                radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.04) 0%, transparent 2%),
+                radial-gradient(circle at 15% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 2%),
+                radial-gradient(circle at 90% 85%, rgba(255, 255, 255, 0.04) 0%, transparent 2%),
+                radial-gradient(circle at 50% 10%, rgba(255, 215, 0, 0.08) 0%, transparent 3%),
+                radial-gradient(circle at 30% 50%, rgba(255, 215, 0, 0.06) 0%, transparent 2%),
+                radial-gradient(circle at 85% 45%, rgba(139, 92, 246, 0.06) 0%, transparent 3%);
+            border-radius: 30px;
+            pointer-events: none;
+            animation: sparkleShift 6s ease-in-out infinite;
+        }
+
+        @keyframes sparkleShift {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        .container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .container::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .container::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.6);
+            border-radius: 10px;
+        }
+
+        .container::-webkit-scrollbar-thumb:hover {
+            background: rgba(139, 92, 246, 0.8);
+        }
+
+        h1 {
+            color: #ff1744;
+            font-size: 2.8em;
+            margin-bottom: 30px;
+            text-shadow: 
+                0 0 20px rgba(255, 23, 68, 0.8),
+                0 0 40px rgba(255, 23, 68, 0.5),
+                0 2px 4px rgba(0,0,0,0.3);
+            font-weight: bold;
+            letter-spacing: 2px;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(255, 23, 68, 0.8), 0 0 40px rgba(255, 23, 68, 0.5); }
+            50% { text-shadow: 0 0 30px rgba(255, 23, 68, 1), 0 0 60px rgba(255, 23, 68, 0.7); }
+        }
+
+        .heart-icon {
+            font-size: 50px;
+            margin: 15px 0;
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px rgba(255, 23, 68, 0.8));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.2); }
+            20%, 40% { transform: scale(1); }
+        }
+
+        .message {
+            font-size: 1.15em;
+            color: #f0f0ff;
+            line-height: 1.9;
+            margin-bottom: 35px;
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            padding: 0 20px;
+        }
+
+        .question {
+            font-size: 1.4em;
+            color: #ff4d7d;
+            margin-top: 25px;
+            margin-bottom: 40px;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(255, 77, 125, 0.8);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 80px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 18px 45px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Arial', sans-serif;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+            color: white;
+            box-shadow: 
+                0 4px 15px rgba(124, 58, 237, 0.5),
+                0 0 30px rgba(124, 58, 237, 0.3);
+            position: relative;
+        }
+
+        #yesBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 6px 20px rgba(124, 58, 237, 0.6),
+                0 0 40px rgba(124, 58, 237, 0.4);
+        }
+
+        #yesBtn:active {
+            transform: translateY(0);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+            color: #cbd5e1;
+            box-shadow: 0 4px 15px rgba(30, 41, 59, 0.4);
+            position: relative;
+        }
+
+        #noBtn:hover {
+            background: linear-gradient(135deg, #475569 0%, #334155 100%);
+            transform: translateY(-2px);
+        }
+
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .celebration.active {
+            display: flex;
+        }
+
+        .celebration-content {
+            background: linear-gradient(145deg, #1e1e3f 0%, #2a2a5a 100%);
+            padding: 60px;
+            border-radius: 30px;
+            text-align: center;
+            animation: popIn 0.5s ease;
+            border: 3px solid rgba(139, 92, 246, 0.6);
+            box-shadow: 0 0 100px rgba(139, 92, 246, 0.8);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .celebration h2 {
+            font-size: 3em;
+            color: #ff1744;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(255, 23, 68, 0.8);
+        }
+
+        .celebration .emoji {
+            font-size: 100px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .celebration p {
+            color: #f0f0ff;
+            font-size: 1.5em;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            position: absolute;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 25px;
+                max-width: 95%;
+                max-height: 85vh;
+            }
+
+            h1 {
+                font-size: 2em;
+                margin-bottom: 20px;
+            }
+
+            .heart-icon {
+                font-size: 40px;
+                margin: 10px 0;
+            }
+
+            .message {
+                font-size: 1em;
+                line-height: 1.7;
+                padding: 0 10px;
+                margin-bottom: 25px;
+            }
+
+            .question {
+                font-size: 1.2em;
+                margin-top: 20px;
+                margin-bottom: 30px;
+            }
+
+            button {
+                padding: 15px 35px;
+                font-size: 1.1em;
+            }
+
+            .buttons {
+                gap: 15px;
+                min-height: 70px;
+            }
+
+            .celebration h2 {
+                font-size: 2em;
+            }
+
+            .celebration .emoji {
+                font-size: 70px;
+            }
+
+            .celebration p {
+                font-size: 1.2em;
+            }
+
+            .celebration-content {
+                padding: 40px 30px;
+                max-width: 90%;
+            }
+
+            #backBtn {
+                font-size: 1em !important;
+                padding: 12px 30px !important;
+            }
+
+            .floating-element {
+                opacity: 0.4;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .container {
+                max-width: 600px;
+            }
+
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .message {
+                font-size: 1.1em;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .container {
+                max-width: 700px;
+            }
+
+            body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mi San Valentín 💗</h1>
+        
+        <div class="heart-icon">❤️</div>
+        
+        <div class="message">
+            No vamos a perder la tradición mi princesita linda, otro año más juntos para esta fecha y los ya que faltan, sos el amor de mi vida mi esposa de verdad quiero que nos casemos tengamos nuestra vida lograr ameri mami, yo sé que vas a ser la mejor esposa y la mejor mamá del mundo, pero por mientras te digo que eres la mejor novia del mundo me haces el niño más feliz del mundo y me encanta ser el bebé tiquito de mami, así que...
+        </div>
+
+        <div class="question">
+            ¿Quieres ser mi San Valentín? 💕
+        </div>
+        
+        <div class="buttons">
+            <button id="yesBtn">¡Sí, mi amor! 💖</button>
+            <button id="noBtn">No 😢</button>
+        </div>
+    </div>
+
+    <div class="celebration" id="celebration">
+        <div class="celebration-content">
+            <h2>Nos miramos mañana mi niña 🎉</h2>
+            <div class="emoji">💗💕💘</div>
+            <p>¡Te amo mi princesita linda!</p>
+            <button id="backBtn" style="margin-top: 30px; padding: 15px 40px; font-size: 1.2em; background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%); color: white; border: none; border-radius: 50px; cursor: pointer; box-shadow: 0 5px 25px rgba(139, 92, 246, 0.6);">Volver a la carta 💌</button>
+        </div>
+    </div>
+
+    <script>
+        // Crear elementos flotantes de fondo - optimizado
+        const hearts = ['💗', '💕', '💘', '💝', '❤️‍🩹'];
+        const positions = [
+            {top: '10%', left: '8%', size: '55px', anim: 'heart1'},
+            {top: '15%', right: '10%', size: '50px', anim: 'heart2'},
+            {top: '70%', left: '12%', size: '60px', anim: 'heart3'},
+            {bottom: '15%', right: '15%', size: '55px', anim: 'heart4'},
+            {top: '50%', left: '5%', size: '52px', anim: 'heart5'},
+            {bottom: '40%', right: '8%', size: '58px', anim: 'heart1'},
+            {top: '35%', right: '25%', size: '54px', anim: 'heart3'},
+            {bottom: '25%', left: '20%', size: '56px', anim: 'heart2'},
+            {top: '60%', right: '30%', size: '53px', anim: 'heart4'},
+            {top: '25%', left: '30%', size: '57px', anim: 'heart5'},
+            {top: '80%', right: '5%', size: '51px', anim: 'heart2'},
+            {top: '5%', left: '50%', size: '54px', anim: 'heart1'},
+            {bottom: '10%', left: '40%', size: '52px', anim: 'heart3'},
+            {top: '40%', left: '15%', size: '56px', anim: 'heart4'},
+            {bottom: '50%', right: '20%', size: '55px', anim: 'heart5'}
+        ];
+
+        positions.forEach((pos, i) => {
+            const heart = document.createElement('div');
+            heart.className = `floating-element ${pos.anim}`;
+            heart.textContent = hearts[i % hearts.length];
+            heart.style.fontSize = pos.size;
+            Object.assign(heart.style, pos);
+            document.body.appendChild(heart);
+        });
+
+        // Crear partículas brillantes - reducidas
+        for(let i = 0; i < 35; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animation = `sparkle ${2 + Math.random() * 2}s infinite`;
+            sparkle.style.animationDelay = Math.random() * 3 + 's';
+            document.body.appendChild(sparkle);
+        }
+
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const celebration = document.getElementById('celebration');
+
+        function moveButtonAnywhere() {
+            // Obtener dimensiones de la ventana
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            
+            // Posición aleatoria en cualquier parte de la pantalla
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            // Cambiar a posición fija para poder moverlo por toda la pantalla
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Mover el botón cuando pase el mouse encima
+        noBtn.addEventListener('mouseenter', moveButtonAnywhere);
+        
+        // Mover el botón cuando intente hacer clic
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveButtonAnywhere();
+        });
+        
+        // Para dispositivos táctiles
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButtonAnywhere();
+        });
+
+        yesBtn.addEventListener('click', () => {
+            celebration.classList.add('active');
+            createConfetti();
+        });
+
+        // Botón de volver
+        document.getElementById('backBtn').addEventListener('click', () => {
+            celebration.classList.remove('active');
+        });
+
+        function createConfetti() {
+            const colors = ['#ff1744', '#8b5cf6', '#6366f1', '#ff4d7d', '#ffd700'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 15);
+            }
+        }
+    </script>
+</body>
+</html>
